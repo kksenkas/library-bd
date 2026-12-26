@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Библиотека</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-edit" viewBox="0 0 24 24">
+    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24">
+    <polyline points="3 6 5 6 21 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="10" y1="11" x2="10" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="14" y1="11" x2="14" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24">
+    <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="top-header">
+  <div class="brand">Библиотека</div>
+  <nav class="nav">
+    <button class="nav-item active" data-page="books">Книги</button>
+    <button class="nav-item" data-page="authors">Авторы</button>
+    <button class="nav-item" data-page="genres">Жанры</button>
+    <button class="nav-item" data-page="copies">Экземпляры</button>
+    <button class="nav-item" data-page="readers">Читатели</button>
+    <button class="nav-item" data-page="employees">Сотрудники</button>
+    <button class="nav-item" data-page="checkouts">Выдачи</button>
+    <button class="nav-item" data-page="reports">Отчёты</button>
+  </nav>
+</header>
+
+<main class="content">
+
+  <section class="page active" id="page-books">
+    <div class="page-head">
+      <div><h2>Книги</h2><p class="subtitle">Каталог библиотечного фонда</p></div>
+      <button class="btn btn-primary" onclick="openBookModal()">Добавить книгу</button>
+    </div>
+    <div class="toolbar">
+      <input type="text" class="input" placeholder="Поиск по названию..." data-search="books" />
+      <select class="input" data-sort="books">
+        <option value="">Сортировка: по названию</option>
+        <option value="id">по ID</option>
+        <option value="year">по году</option>
+        <option value="avail">по доступности</option>
+      </select>
+      <select class="input" data-filter="books" data-filter-col="5">
+        <option value="">Жанр: все</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table class="table" data-table="books">
+        <thead><tr><th></th><th>ID</th><th>Название</th><th>Год</th><th>Авторы</th><th>Жанры</th><th>Доступно</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="page" id="page-authors">
+    <div class="page-head">
+      <div><h2>Авторы</h2><p class="subtitle">Писатели и их произведения</p></div>
+      <button class="btn btn-primary" onclick="openAuthorModal()">Добавить автора</button>
+    </div>
+    <div class="toolbar">
+      <input type="text" class="input" placeholder="Поиск по имени или псевдониму..." data-search="authors" />
+    </div>
+    <div class="table-wrap">
+      <table class="table" data-table="authors">
+        <thead><tr><th>ID</th><th>Имя</th><th>Фамилия</th><th>Псевдоним</th><th>Книг</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="page" id="page-genres">
+    <div class="page-head">
+      <div><h2>Жанры</h2><p class="subtitle">Классификация литературы</p></div>
+      <button class="btn btn-primary" onclick="openGenreModal()">Добавить жанр</button>
+    </div>
+    <div class="toolbar">
+      <input type="text" class="input" placeholder="Поиск..." data-search="genres" />
+    </div>
+    <div class="table-wrap">
+      <table class="table" data-table="genres">
+        <thead><tr><th>ID</th><th>Название</th><th>Книг</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="page" id="page-copies">
+    <div class="page-head">
+      <div><h2>Экземпляры</h2><p class="subtitle">Физические копии книг</p></div>
+      <button class="btn btn-primary" onclick="openCopyModal()">Добавить экземпляр</button>
+    </div>
+    <div class="toolbar">
+      <input type="text" class="input" placeholder="Поиск по книге..." data-search="copies" />
+      <select class="input" data-filter="copies" data-filter-col="2">
+        <option value="">Статус: все</option>
+        <option>Доступен</option><option>Выдан</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table class="table" data-table="copies">
+        <thead><tr><th>ID экземпляра</th><th>Книга</th><th>Статус</th><th>Кому выдан</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="page" id="page-readers">
+    <div class="page-head">
+      <div><h2>Читатели</h2><p class="subtitle">Зарегистрированные пользователи</p></div>
+      <button class="btn btn-primary" onclick="openReaderModal()">Добавить читателя</button>
+    </div>
+    <div class="toolbar">
+      <input type="text" class="input" placeholder="Поиск по ФИО, телефону или email..." data-search="readers" />
+      <select class="input" data-sort="readers">
+        <option value="">Сортировка: по фамилии</option>
+        <option value="id">по ID</option>
+        <option value="active">по активным выдачам</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table class="table" data-table="readers">
+        <thead><tr><th>ID</th><th>Фамилия</th><th>Имя</th><th>Телефон</th><th>Email</th><th>Регистрация</th><th>Активных</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="page" id="page-employees">
+    <div class="page-head">
+      <div><h2>Сотрудники</h2><p class="subtitle">Персонал библиотеки</p></div>
+      <button class="btn btn-primary" onclick="openEmployeeModal()">Добавить сотрудника</button>
+    </div>
+    <div class="toolbar">
+      <input type="text" class="input" placeholder="Поиск по ФИО..." data-search="employees" />
+    </div>
+    <div class="table-wrap">
+      <table class="table" data-table="employees">
+        <thead><tr><th></th><th>ID</th><th>Фамилия</th><th>Имя</th><th>Должность</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="page" id="page-checkouts">
+    <div class="page-head">
+      <div><h2>Выдачи</h2><p class="subtitle">Журнал выдачи книг</p></div>
+      <button class="btn btn-primary" onclick="openCheckoutModal()">Оформить выдачу</button>
+    </div>
+    <div class="toolbar">
+      <input type="text" class="input" placeholder="Поиск по читателю или книге..." data-search="checkouts" />
+      <select class="input" data-filter="checkouts" data-filter-mode="status">
+        <option value="">Фильтр: все</option>
+        <option value="active">Активные</option>
+        <option value="overdue">Просроченные</option>
+        <option value="returned">Возвращённые</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table class="table" data-table="checkouts">
+        <thead><tr><th>ID</th><th>Читатель</th><th>Книга</th><th>Сотрудник</th><th>Дата выдачи</th><th>План. возврат</th><th>Факт. возврат</th><th>Просрочка</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="page" id="page-reports">
+    <div class="page-head">
+      <div><h2>Аналитические отчёты</h2><p class="subtitle">Сводная статистика по библиотеке</p></div>
+    </div>
+    <div class="reports-grid">
+      <div class="report-card"><h3>Популярные книги</h3><p>Топ книг по числу выдач</p><button class="btn btn-primary" onclick="buildReport('popular')">Построить</button></div>
+      <div class="report-card"><h3>Задолженности</h3><p>Просроченные невозвращённые экземпляры</p><button class="btn btn-primary" onclick="buildReport('overdue')">Построить</button></div>
+      <div class="report-card"><h3>Статистика по жанрам</h3><p>Количество книг по каждому жанру</p><button class="btn btn-primary" onclick="buildReport('genres')">Построить</button></div>
+      <div class="report-card"><h3>Активность читателей</h3><p>Самые активные читатели по числу выдач</p><button class="btn btn-primary" onclick="buildReport('readers')">Построить</button></div>
+      <div class="report-card"><h3>Выдачи за период</h3><p>Отчёт с выбором диапазона дат</p><button class="btn btn-primary" onclick="buildReport('period')">Построить</button></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal" id="modal-book">
+  <div class="modal-content">
+    <header class="modal-head"><h3 id="book-title">Добавить книгу</h3><button class="close-btn" onclick="closeModal('modal-book')"><svg width="18" height="18"><use href="#i-close"/></svg></button></header>
+    <form onsubmit="return saveBook(event)">
+      <input type="hidden" id="book-row-id" />
+      <label>Название <span class="req">*</span><input type="text" class="input" id="book-name" required /></label>
+      <label>Год публикации <span class="req">*</span><input type="number" class="input" id="book-year" min="0" max="2100" required /></label>
+      <label>Авторы (Фамилия Имя, через запятую) <span class="req">*</span><input type="text" class="input" id="book-authors" required /></label>
+      <label>Жанры (несколько: Ctrl + клик) <span class="req">*</span>
+        <select class="input" id="book-genre" multiple size="5" required>
+        </select>
+      </label>
+      <label>Всего экземпляров <span class="req">*</span><input type="number" class="input" id="book-total" min="1" max="999" required /></label>
+      <div class="modal-actions"><button type="button" class="btn" onclick="closeModal('modal-book')">Отмена</button><button type="submit" class="btn btn-primary">Сохранить</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modal-author">
+  <div class="modal-content">
+    <header class="modal-head"><h3 id="author-title">Добавить автора</h3><button class="close-btn" onclick="closeModal('modal-author')"><svg width="18" height="18"><use href="#i-close"/></svg></button></header>
+    <form onsubmit="return saveAuthor(event)">
+      <input type="hidden" id="author-row-id" />
+      <label>Имя<input type="text" class="input" id="author-first" /></label>
+      <label>Фамилия<input type="text" class="input" id="author-last" /></label>
+      <label>Псевдоним<input type="text" class="input" id="author-alias" /></label>
+      <div class="modal-actions"><button type="button" class="btn" onclick="closeModal('modal-author')">Отмена</button><button type="submit" class="btn btn-primary">Сохранить</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modal-genre">
+  <div class="modal-content">
+    <header class="modal-head"><h3 id="genre-title">Добавить жанр</h3><button class="close-btn" onclick="closeModal('modal-genre')"><svg width="18" height="18"><use href="#i-close"/></svg></button></header>
+    <form onsubmit="return saveGenre(event)">
+      <input type="hidden" id="genre-row-id" />
+      <label>Название <span class="req">*</span><input type="text" class="input" id="genre-name" required /></label>
+      <div class="modal-actions"><button type="button" class="btn" onclick="closeModal('modal-genre')">Отмена</button><button type="submit" class="btn btn-primary">Сохранить</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modal-copy">
+  <div class="modal-content">
+    <header class="modal-head"><h3>Добавить экземпляр</h3><button class="close-btn" onclick="closeModal('modal-copy')"><svg width="18" height="18"><use href="#i-close"/></svg></button></header>
+    <form onsubmit="return saveCopy(event)">
+      <label>Книга <span class="req">*</span>
+        <select class="input" id="copy-book" required><option value="">— выбрать —</option></select>
+      </label>
+      <label>Статус <span class="req">*</span>
+        <select class="input" id="copy-status" required>
+          <option value="available">Доступен</option>
+        </select>
+      </label>
+      <div class="modal-actions"><button type="button" class="btn" onclick="closeModal('modal-copy')">Отмена</button><button type="submit" class="btn btn-primary">Сохранить</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modal-reader">
+  <div class="modal-content">
+    <header class="modal-head"><h3 id="reader-title">Добавить читателя</h3><button class="close-btn" onclick="closeModal('modal-reader')"><svg width="18" height="18"><use href="#i-close"/></svg></button></header>
+    <form onsubmit="return saveReader(event)">
+      <input type="hidden" id="reader-row-id" />
+      <label>Фамилия <span class="req">*</span><input type="text" class="input" id="reader-last" required /></label>
+      <label>Имя <span class="req">*</span><input type="text" class="input" id="reader-first" required /></label>
+      <label>Телефон <span class="req">*</span><input type="tel" class="input" id="reader-phone" required placeholder="+7 900 000-00-00" /></label>
+      <label>Email <span class="req">*</span><input type="email" class="input" id="reader-email" required placeholder="name@mail.ru" /></label>
+      <div class="modal-actions"><button type="button" class="btn" onclick="closeModal('modal-reader')">Отмена</button><button type="submit" class="btn btn-primary">Сохранить</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modal-employee">
+  <div class="modal-content">
+    <header class="modal-head"><h3 id="employee-title">Добавить сотрудника</h3><button class="close-btn" onclick="closeModal('modal-employee')"><svg width="18" height="18"><use href="#i-close"/></svg></button></header>
+    <form onsubmit="return saveEmployee(event)">
+      <input type="hidden" id="employee-row-id" />
+      <label>Фамилия <span class="req">*</span><input type="text" class="input" id="employee-last" required /></label>
+      <label>Имя <span class="req">*</span><input type="text" class="input" id="employee-first" required /></label>
+      <label>Должность <span class="req">*</span><input type="text" class="input" id="employee-pos" required /></label>
+      <label>Фото
+        <div class="photo-row">
+          <div class="photo-preview" id="employee-photo-preview">—</div>
+          <div class="photo-btns">
+            <button type="button" class="btn btn-small" onclick="document.getElementById('employee-photo').click()">Загрузить</button>
+            <button type="button" class="btn btn-small" onclick="removeEmployeePhoto()">Удалить</button>
+          </div>
+        </div>
+        <input type="file" id="employee-photo" accept="image/*" hidden />
+      </label>
+      <div class="modal-actions"><button type="button" class="btn" onclick="closeModal('modal-employee')">Отмена</button><button type="submit" class="btn btn-primary">Сохранить</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modal-checkout">
+  <div class="modal-content">
+    <header class="modal-head"><h3>Оформить выдачу</h3><button class="close-btn" onclick="closeModal('modal-checkout')"><svg width="18" height="18"><use href="#i-close"/></svg></button></header>
+    <form onsubmit="return saveCheckout(event)">
+      <label>Читатель <span class="req">*</span>
+        <select class="input" id="co-reader" required><option value="">— выбрать —</option></select>
+      </label>
+      <label>Книга <span class="req">*</span>
+        <select class="input" id="co-book" required><option value="">— выбрать —</option></select>
+      </label>
+      <label>Сотрудник <span class="req">*</span>
+        <select class="input" id="co-emp" required><option value="">— выбрать —</option></select>
+      </label>
+      <label>Дата выдачи <span class="req">*</span><input type="date" class="input" id="issue-date" required /></label>
+      <label>Планируемая дата возврата <span class="req">*</span><input type="date" class="input" id="planned-date" required /></label>
+      <div class="modal-actions"><button type="button" class="btn" onclick="closeModal('modal-checkout')">Отмена</button><button type="submit" class="btn btn-primary">Оформить</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modal-report">
+  <div class="modal-content">
+    <header class="modal-head"><h3 id="report-title">Отчёт</h3><button class="close-btn" onclick="closeModal('modal-report')"><svg width="18" height="18"><use href="#i-close"/></svg></button></header>
+    <div id="report-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

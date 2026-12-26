@@ -1,0 +1,23 @@
+# Зависимости Node.js
+node_modules/
+
+# Переменные окружения (пароли, ключи БД)
+.env
+.env.local
+.env.*.local
+
+# Логи
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Пользовательские загрузки (файлы, которые юзеры кидают через сайт)
+uploads/*
+!uploads/.gitkeep
+
+# Системный мусор
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
